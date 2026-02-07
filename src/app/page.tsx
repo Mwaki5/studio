@@ -40,6 +40,8 @@ export default function Home() {
   const mapImage = useMemo(() => images?.find(p => p.id === 'map-placeholder'), [images]);
   const missionImage1 = useMemo(() => images?.find(p => p.id === 'mission-1'), [images]);
   const missionImage2 = useMemo(() => images?.find(p => p.id === 'mission-2'), [images]);
+  const visionImage1 = useMemo(() => images?.find(p => p.id === 'vision-1'), [images]);
+  const visionImage2 = useMemo(() => images?.find(p => p.id === 'vision-2'), [images]);
 
 
   return (
@@ -81,53 +83,89 @@ export default function Home() {
         </section>
 
         <section id="mission" className="w-full py-12 md:py-24 lg:py-32">
-          <div className="container px-4 md:px-6">
-            <div className="grid items-center gap-6 lg:grid-cols-2 lg:gap-12">
-              <div className="flex flex-col justify-center space-y-4">
-                <div className="space-y-2">
-                  <div className="inline-block rounded-lg bg-secondary px-3 py-1 text-sm">Our Mission, O</div>
-                  <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Protecting Dis Beautiful World of Ours</h2>
-                  <p className="max-w-[600px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                    We are committed to making real change, by teaching our people, by doing the work, and by coming together. We want everyone, all over the world, to join hands and take care of our environment.
-                  </p>
+            <div className="container px-4 md:px-6">
+                <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+                    <div className="flex flex-col justify-center space-y-6">
+                        <div className="space-y-2">
+                            <div className="inline-block rounded-lg bg-secondary px-3 py-1 text-sm">Our Mission & Vision</div>
+                            <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl font-headline">For Our Land, For Our Future</h2>
+                        </div>
+                        <div className="space-y-4">
+                            <div>
+                                <h3 className="text-xl font-bold font-headline text-primary">Our Mission</h3>
+                                <p className="text-muted-foreground md:text-lg/relaxed">
+                                    We are committed to making real change, by teaching our people, by doing the work, and by coming together. We want everyone, all over the world, to join hands and take care of our environment.
+                                </p>
+                            </div>
+                            <div>
+                                <h3 className="text-xl font-bold font-headline text-primary">Our Vision</h3>
+                                <p className="text-muted-foreground md:text-lg/relaxed">
+                                    Our vision is for a beautiful green Africa, where people and nature live together in peace. We see a future where our forests are full, our rivers are clean, and our children can enjoy the blessings of this land.
+                                </p>
+                            </div>
+                        </div>
+                        <ul className="grid gap-2 py-4">
+                        <li>
+                            <Leaf className="mr-2 inline-block h-4 w-4 text-primary" />
+                            We are promoting better ways to live with nature.
+                        </li>
+                        <li>
+                            <Trees className="mr-2 inline-block h-4 w-4 text-primary" />
+                            Planting trees to bring back our forests.
+                        </li>
+                        <li>
+                            <Globe className="mr-2 inline-block h-4 w-4 text-primary" />
+                            Speaking to the big people to make laws that protect our land.
+                        </li>
+                        </ul>
+                    </div>
+                    <div className="grid grid-cols-2 gap-4">
+                        {isLoading ? (
+                            <>
+                                <Skeleton className="aspect-[4/5] w-full rounded-xl"/>
+                                <Skeleton className="aspect-[4/5] w-full rounded-xl"/>
+                                <Skeleton className="aspect-[4/5] w-full rounded-xl"/>
+                                <Skeleton className="aspect-[4/5] w-full rounded-xl"/>
+                            </>
+                        ) : (
+                        <>
+                            {missionImage1 && <Image
+                            src={missionImage1.imageUrl}
+                            alt={missionImage1.description}
+                            data-ai-hint={missionImage1.imageHint}
+                            width={400}
+                            height={500}
+                            className="mx-auto aspect-[4/5] overflow-hidden rounded-xl object-cover"
+                            />}
+                            {missionImage2 && <Image
+                            src={missionImage2.imageUrl}
+                            alt={missionImage2.description}
+                            data-ai-hint={missionImage2.imageHint}
+                            width={400}
+                            height={500}
+                            className="mx-auto aspect-[4/5] overflow-hidden rounded-xl object-cover"
+                            />}
+                            {visionImage1 && <Image
+                            src={visionImage1.imageUrl}
+                            alt={visionImage1.description}
+                            data-ai-hint={visionImage1.imageHint}
+                            width={400}
+                            height={500}
+                            className="mx-auto aspect-[4/5] overflow-hidden rounded-xl object-cover"
+                            />}
+                            {visionImage2 && <Image
+                            src={visionImage2.imageUrl}
+                            alt={visionImage2.description}
+                            data-ai-hint={visionImage2.imageHint}
+                            width={400}
+                            height={500}
+                            className="mx-auto aspect-[4/5] overflow-hidden rounded-xl object-cover"
+                            />}
+                        </>
+                        )}
+                    </div>
                 </div>
-                <ul className="grid gap-2 py-4">
-                  <li>
-                    <Leaf className="mr-2 inline-block h-4 w-4 text-primary" />
-                    We are promoting better ways to live with nature.
-                  </li>
-                  <li>
-                    <Trees className="mr-2 inline-block h-4 w-4 text-primary" />
-                    Planting trees to bring back our forests.
-                  </li>
-                  <li>
-                    <Globe className="mr-2 inline-block h-4 w-4 text-primary" />
-                    Speaking to the big people to make laws that protect our land.
-                  </li>
-                </ul>
-              </div>
-              <div className="grid grid-cols-2 gap-4">
-                {isLoading ? <><Skeleton className="aspect-[4/5] w-full rounded-xl"/><Skeleton className="aspect-[4/5] w-full rounded-xl"/></> : <>
-                {missionImage1 && <Image
-                  src={missionImage1.imageUrl}
-                  alt={missionImage1.description}
-                  data-ai-hint={missionImage1.imageHint}
-                  width={400}
-                  height={500}
-                  className="mx-auto aspect-[4/5] overflow-hidden rounded-xl object-cover"
-                />}
-                 {missionImage2 && <Image
-                  src={missionImage2.imageUrl}
-                  alt={missionImage2.description}
-                  data-ai-hint={missionImage2.imageHint}
-                  width={400}
-                  height={500}
-                  className="mx-auto aspect-[4/5] overflow-hidden rounded-xl object-cover"
-                />}
-                </>}
-              </div>
             </div>
-          </div>
         </section>
 
         <section id="education" className="w-full py-12 md:py-24 lg:py-32 bg-secondary">
