@@ -130,5 +130,35 @@ service cloud.firestore {
       allow update: if isExistingAuthor() && request.resource.data.userId == resource.data.userId && request.resource.data.postId == resource.data.postId;
       allow delete: if isExistingAuthor();
     }
+
+    /**
+     * @description Manages educational articles. Publicly readable.
+     * @path /articles/{articleId}
+     */
+    match /articles/{articleId} {
+      allow get: if true;
+      allow list: if true;
+      allow write: if false; // Read-only for now, only admins can write
+    }
+
+    /**
+     * @description Manages conservation projects. Publicly readable.
+     * @path /projects/{projectId}
+     */
+    match /projects/{projectId} {
+      allow get: if true;
+      allow list: if true;
+      allow write: if false; // Read-only for now, only admins can write
+    }
+
+    /**
+     * @description Manages images. Publicly readable.
+     * @path /images/{imageId}
+     */
+    match /images/{imageId} {
+      allow get: if true;
+      allow list: if true;
+      allow write: if false; // Read-only for now, only admins can write
+    }
   }
 }

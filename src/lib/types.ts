@@ -19,3 +19,24 @@ export interface UserProfile {
     username: string;
     email: string;
 }
+
+export interface Image {
+  id: string;
+  description: string;
+  imageUrl: string;
+  imageHint: string;
+}
+
+export interface Article {
+  id: string;
+  title: string;
+  excerpt: string;
+  imageId: string;
+}
+
+export interface Project {
+  id: string;
+  name: string;
+  description: string;
+  location: { lat: number; lng: number };
+}

@@ -1,20 +1,52 @@
+'use client';
 import { ArrowRight, Globe, Leaf, Trees } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
-import { articles } from "@/lib/data";
 import { CommunityPreview } from "@/components/community-preview";
+import { useCollection, useFirestore, useMemoFirebase } from "@/firebase";
+import { collection, query, orderBy, limit } from "firebase/firestore";
+import type { Article, Image as AppImage } from "@/lib/types";
+import { useMemo } from "react";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export default function Home() {
-  const heroImage = PlaceHolderImages.find(p => p.id === 'hero-background');
-  const mapImage = PlaceHolderImages.find(p => p.id === 'map-placeholder');
+  const firestore = useFirestore();
+
+  const articlesQuery = useMemoFirebase(() => {
+    if (!firestore) return null;
+    return query(collection(firestore, 'articles'), orderBy('title', 'asc'), limit(3));
+  }, [firestore]);
+  const { data: articles, isLoading: areArticlesLoading } = useCollection<Article>(articlesQuery);
+
+  const imagesQuery = useMemoFirebase(() => {
+    if (!firestore) return null;
+    return query(collection(firestore, 'images'));
+  }, [firestore]);
+  const { data: images, isLoading: areImagesLoading } = useCollection<AppImage>(imagesQuery);
+
+  const isLoading = areArticlesLoading || areImagesLoading;
+
+  const articlesWithImages = useMemo(() => {
+    if (!articles || !images) return [];
+    return articles.map(article => {
+      const image = images.find(img => img.id === article.imageId);
+      return { ...article, image };
+    });
+  }, [articles, images]);
+
+  const heroImage = useMemo(() => images?.find(p => p.id === 'hero-background'), [images]);
+  const mapImage = useMemo(() => images?.find(p => p.id === 'map-placeholder'), [images]);
+  const missionImage1 = useMemo(() => images?.find(p => p.id === 'mission-1'), [images]);
+  const missionImage2 = useMemo(() => images?.find(p => p.id === 'mission-2'), [images]);
+
 
   return (
     <div className="flex flex-col min-h-dvh">
       <main className="flex-1">
         <section className="relative w-full pt-24 pb-12 md:pt-32 md:pb-24 lg:pt-40 lg:pb-32">
+          {isLoading && <Skeleton className="absolute inset-0" />}
           {heroImage && (
              <Image
               src={heroImage.imageUrl}
@@ -75,22 +107,24 @@ export default function Home() {
                 </ul>
               </div>
               <div className="grid grid-cols-2 gap-4">
-                <Image
-                  src={PlaceHolderImages.find(p => p.id === 'mission-1')?.imageUrl || ''}
-                  alt={PlaceHolderImages.find(p => p.id === 'mission-1')?.description || ''}
-                  data-ai-hint={PlaceHolderImages.find(p => p.id === 'mission-1')?.imageHint}
+                {isLoading ? <><Skeleton className="aspect-[4/5] w-full rounded-xl"/><Skeleton className="aspect-[4/5] w-full rounded-xl"/></> : <>
+                {missionImage1 && <Image
+                  src={missionImage1.imageUrl}
+                  alt={missionImage1.description}
+                  data-ai-hint={missionImage1.imageHint}
                   width={400}
                   height={500}
                   className="mx-auto aspect-[4/5] overflow-hidden rounded-xl object-cover"
-                />
-                 <Image
-                  src={PlaceHolderImages.find(p => p.id === 'mission-2')?.imageUrl || ''}
-                  alt={PlaceHolderImages.find(p => p.id === 'mission-2')?.description || ''}
-                  data-ai-hint={PlaceHolderImages.find(p => p.id === 'mission-2')?.imageHint}
+                />}
+                 {missionImage2 && <Image
+                  src={missionImage2.imageUrl}
+                  alt={missionImage2.description}
+                  data-ai-hint={missionImage2.imageHint}
                   width={400}
                   height={500}
                   className="mx-auto aspect-[4/5] overflow-hidden rounded-xl object-cover"
-                />
+                />}
+                </>}
               </div>
             </div>
           </div>
@@ -107,16 +141,26 @@ export default function Home() {
               </div>
             </div>
             <div className="mx-auto grid max-w-5xl items-start gap-6 py-12 lg:grid-cols-3 lg:gap-8">
-              {articles.slice(0,3).map((article) => {
-                const articleImage = PlaceHolderImages.find(p => p.id === article.imageId);
+              {isLoading && Array.from({length:3}).map((_,i) => 
+                <Card key={i}>
+                    <CardHeader>
+                        <Skeleton className="w-full h-40 mb-4 rounded-lg"/>
+                        <Skeleton className="h-6 w-3/4"/>
+                    </CardHeader>
+                    <CardContent>
+                        <Skeleton className="h-12 w-full"/>
+                    </CardContent>
+                </Card>
+              )}
+              {articlesWithImages.map((article) => {
                 return (
                   <Card key={article.id} className="h-full flex flex-col">
                     <CardHeader>
-                      {articleImage && (
+                      {article.image && (
                         <Image
-                          src={articleImage.imageUrl}
-                          alt={articleImage.description}
-                          data-ai-hint={articleImage.imageHint}
+                          src={article.image.imageUrl}
+                          alt={article.image.description}
+                          data-ai-hint={article.image.imageHint}
                           width={400}
                           height={225}
                           className="mb-4 rounded-lg object-cover"
@@ -148,6 +192,7 @@ export default function Home() {
               </p>
             </div>
             <div className="w-full max-w-4xl mx-auto rounded-xl overflow-hidden border shadow-lg">
+              {isLoading && <Skeleton className="aspect-[2/1] w-full" />}
               {mapImage && (
                 <Link href="/map">
                   <Image
