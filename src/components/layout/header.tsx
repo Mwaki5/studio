@@ -7,7 +7,6 @@ const navLinks = [
   { href: '/education', label: 'Education' },
   { href: '/map', label: 'Projects Map' },
   { href: '/community', label: 'Community' },
-  { href: '/summarizer', label: 'AI Summarizer' },
 ];
 
 export function Header() {

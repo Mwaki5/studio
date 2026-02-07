@@ -195,25 +195,6 @@ export default function Home() {
             </div>
           </div>
         </section>
-        
-        <section id="summarizer" className="w-full py-12 md:py-24 lg:py-32">
-          <div className="container px-4 md:px-6">
-            <div className="grid gap-6 items-center">
-              <div className="flex flex-col justify-center space-y-4 text-center">
-                <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">AI-Powered Insights</h2>
-                <p className="max-w-[600px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed mx-auto">
-                  Use our cutting-edge AI tool to get concise summaries of long environmental reports and articles instantly. Stay informed, save time.
-                </p>
-                <Button asChild className="mx-auto">
-                  <Link href="/summarizer">
-                    Try the Summarizer
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </Link>
-                </Button>
-              </div>
-            </div>
-          </div>
-        </section>
       </main>
     </div>
   );
