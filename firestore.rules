@@ -136,8 +136,7 @@ service cloud.firestore {
      * @path /articles/{articleId}
      */
     match /articles/{articleId} {
-      allow get: if true;
-      allow list: if true;
+      allow read: if true;
       allow write: if false; // Read-only for now, only admins can write
     }
 
@@ -146,8 +145,7 @@ service cloud.firestore {
      * @path /projects/{projectId}
      */
     match /projects/{projectId} {
-      allow get: if true;
-      allow list: if true;
+      allow read: if true;
       allow write: if false; // Read-only for now, only admins can write
     }
 
@@ -156,8 +154,7 @@ service cloud.firestore {
      * @path /images/{imageId}
      */
     match /images/{imageId} {
-      allow get: if true;
-      allow list: if true;
+      allow read: if true;
       allow write: if false; // Read-only for now, only admins can write
     }
   }
