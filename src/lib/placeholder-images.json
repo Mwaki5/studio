@@ -2,63 +2,63 @@
   "placeholderImages": [
     {
       "id": "hero-background",
-      "description": "A lush, green forest with sunlight filtering through the trees.",
-      "imageUrl": "https://images.unsplash.com/photo-1611530866748-b7518e1f431a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxmb3Jlc3QlMjBzdW5iZWFtc3xlbnwwfHx8fDE3NzA0Nzg4NTd8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "forest sunbeams"
+      "description": "A beautiful savanna with an acacia tree at sunset.",
+      "imageUrl": "https://images.unsplash.com/photo-1547471080-7cc2d5d88e93?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxhZnJpY2FuJTIwc2F2YW5uYXxlbnwwfHx8fDE3NzA1NjQ0MzR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "african savanna"
     },
     {
       "id": "article-1",
-      "description": "Close-up of a vibrant coral reef.",
-      "imageUrl": "https://images.unsplash.com/photo-1708649290066-5f617003b93f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Y29yYWwlMjByZWVmfGVufDB8fHx8MTc3MDQ3MjQ3NXww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "coral reef"
+      "description": "A family of elephants walking across the savanna.",
+      "imageUrl": "https://images.unsplash.com/photo-1557053916-b1de6e5b4d66?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxhZnJpY2FuJTIwd2lsZGxpZmV8ZW58MHx8fHwxNzcwNTY0NTIyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "african wildlife"
     },
     {
       "id": "article-2",
-      "description": "Wind turbines on a hill at sunset.",
-      "imageUrl": "https://images.unsplash.com/photo-1587168173357-99c7e95fb5cd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx3aW5kJTIwdHVyYmluZXN8ZW58MHx8fHwxNzcwMzg4MzUwfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "wind turbines"
-    },
-    {
-      "id": "article-3",
-      "description": "A person planting a small sapling in rich soil.",
-      "imageUrl": "https://images.unsplash.com/photo-1598335624134-5bceb5de202d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwbGFudGluZyUyMHRyZWV8ZW58MHx8fHwxNzcwNDU2NjY3fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "planting tree"
-    },
-    {
-      "id": "article-4",
-      "description": "A grid of solar panels reflecting the sky.",
-      "imageUrl": "https://images.unsplash.com/photo-1521618755572-156ae0cdd74d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8c29sYXIlMjBwYW5lbHN8ZW58MHx8fHwxNzcwNDc4ODU2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "description": "Solar panels providing power in an African village.",
+      "imageUrl": "https://images.unsplash.com/photo-1629078978255-7221379fc737?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzb2xhciUyMHBhbmVscyUyMGFmcmljYXxlbnwwfHx8fDE3NzA1NjQ1ODJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "solar panels"
     },
     {
+      "id": "article-3",
+      "description": "A group of volunteers planting tree saplings in Africa.",
+      "imageUrl": "https://images.unsplash.com/photo-1618479122313-a759e511a56c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxyZWZvcmVzdGF0aW9uJTIwYWZyaWNvfGVufDB8fHx8MTc3MDU2NDYzM3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "reforestation africa"
+    },
+    {
+      "id": "article-4",
+      "description": "Solar panels on a rooftop in a Kenyan community.",
+      "imageUrl": "https://images.unsplash.com/photo-1620953034237-7853617b7389?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzb2xhciUyMGtlbnlhfGVufDB8fHx8MTc3MDU2NDc4NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "solar power"
+    },
+    {
       "id": "article-5",
-      "description": "An electric car being charged.",
-      "imageUrl": "https://images.unsplash.com/photo-1571987502227-9231b837d92a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxlbGVjdHJpYyUyMGNhcnxlbnwwfHx8fDE3NzA0Nzg4NTZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "electric car"
+      "description": "An electric boda-boda motorcycle on a city street in Africa.",
+      "imageUrl": "https://images.unsplash.com/photo-1678763323383-a79b47a09f87?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxlbGVjdHJpYyUyMGJvZGF8ZW58MHx8fHwxNzcwNTY0ODY3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "electric motorcycle"
     },
     {
       "id": "article-6",
-      "description": "A community garden with people working together.",
-      "imageUrl": "https://images.unsplash.com/photo-1524247108137-732e0f642303?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxjb21tdW5pdHklMjBnYXJkZW58ZW58MHx8fHwxNzcwMzgyMDg3fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "community garden"
+      "description": "A woman tending to her rooftop vegetable garden in an African city.",
+      "imageUrl": "https://images.unsplash.com/photo-1596701938596-a97e10a26e84?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx1cmJhbiUyMGZhcm1pbmclMjBhZnJpY2F8ZW58MHx8fHwxNzcwNTY0OTIwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "urban farming"
     },
     {
       "id": "map-placeholder",
-      "description": "A stylized world map with glowing points indicating project locations.",
-      "imageUrl": "https://images.unsplash.com/photo-1566935843973-aed0ddcb0ecc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHx3b3JsZCUyMG1hcHxlbnwwfHx8fDE3NzA0NjI2OTV8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "world map"
+      "description": "A stylized, modern map of the African continent.",
+      "imageUrl": "https://images.unsplash.com/photo-1596526137699-24838618a85e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtYXAlMjBhZnJpY2F8ZW58MHx8fHwxNzcwNTY1MDAxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "map africa"
     },
     {
       "id": "mission-1",
-      "description": "A volunteer cleaning up a beach.",
-      "imageUrl": "https://images.unsplash.com/photo-1618277043431-1c85e8462f70?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxiZWFjaCUyMGNsZWFudXB8ZW58MHx8fHwxNzcwNDA2NzI4fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "beach cleanup"
+      "description": "A group of happy African volunteers working together.",
+      "imageUrl": "https://images.unsplash.com/photo-1531393810485-f1c50a1b6a18?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxhZnJpY2FuJTIwdm9sdW50ZWVyfGVufDB8fHx8MTc3MDU2NTA1NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "african volunteers"
     },
     {
       "id": "mission-2",
-      "description": "A scientist inspecting a leaf in a forest.",
-      "imageUrl": "https://images.unsplash.com/photo-1693725940008-723c7012c1f1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxzY2llbnRpc3QlMjBuYXR1cmV8ZW58MHx8fHwxNzcwNDc4ODU3fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "scientist nature"
+      "description": "An African scientist working on a laptop in a natural environment.",
+      "imageUrl": "https://images.unsplash.com/photo-1628271634305-a330a5c434b9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxhZnJpY2FuJTIwc2NpZW50aXN0JTIwbmF0dXJlfGVufDB8fHx8MTc3MDU2NTA5NXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "african scientist"
     }
   ]
 }
