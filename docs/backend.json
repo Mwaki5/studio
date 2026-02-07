@@ -1,0 +1,165 @@
+{
+  "entities": {
+    "ForumPost": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ForumPost",
+      "type": "object",
+      "description": "Represents a post in the community forum.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the forum post."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to the User who created the post. (Relationship: User 1:N ForumPost)"
+        },
+        "title": {
+          "type": "string",
+          "description": "The title of the forum post."
+        },
+        "content": {
+          "type": "string",
+          "description": "The main content of the forum post."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "The date and time the post was created.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "title",
+        "content",
+        "createdAt"
+      ]
+    },
+    "ForumReply": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ForumReply",
+      "type": "object",
+      "description": "Represents a reply to a forum post.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the forum reply."
+        },
+        "postId": {
+          "type": "string",
+          "description": "Reference to the ForumPost this reply belongs to. (Relationship: ForumPost 1:N ForumReply)"
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to the User who created the reply. (Relationship: User 1:N ForumReply)"
+        },
+        "content": {
+          "type": "string",
+          "description": "The content of the reply."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "The date and time the reply was created.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "postId",
+        "userId",
+        "content",
+        "createdAt"
+      ]
+    },
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Represents a user of the Evergreen Futures platform.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the user."
+        },
+        "username": {
+          "type": "string",
+          "description": "The user's username."
+        },
+        "email": {
+          "type": "string",
+          "description": "The user's email address.",
+          "format": "email"
+        }
+      },
+      "required": [
+        "id",
+        "username",
+        "email"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Stores user profiles. The 'userId' parameter corresponds to the Firebase Auth UID.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user, matching their Firebase Auth UID."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/forum_posts/{forumPostId}",
+        "definition": {
+          "entityName": "ForumPost",
+          "schema": {
+            "$ref": "#/backend/entities/ForumPost"
+          },
+          "description": "Stores forum posts. Includes denormalized 'userId' for authorization independence.",
+          "params": [
+            {
+              "name": "forumPostId",
+              "description": "The unique identifier of the forum post."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/forum_posts/{forumPostId}/forum_replies/{forumReplyId}",
+        "definition": {
+          "entityName": "ForumReply",
+          "schema": {
+            "$ref": "#/backend/entities/ForumReply"
+          },
+          "description": "Stores replies to forum posts. Includes denormalized 'userId' for authorization independence.",
+          "params": [
+            {
+              "name": "forumPostId",
+              "description": "The unique identifier of the parent forum post."
+            },
+            {
+              "name": "forumReplyId",
+              "description": "The unique identifier of the forum reply."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "This Firestore data structure is designed to support a community forum feature for the Evergreen Futures application. It prioritizes authorization independence and efficient querying, especially for listing operations (QAPs). The design utilizes structural segregation and denormalization to ensure clear security rules and scalable performance.\n\n**Authorization Independence and Denormalization:**\n\n*   **Forum Posts:** Each `ForumPost` is stored under a dedicated `/forum_posts/{forumPostId}` collection.  `ForumPost` documents contain the `userId` of the author. This denormalization allows security rules to validate the user's ownership without needing to `get()` the user document.\n*   **Forum Replies:** Each `ForumReply` is stored within a subcollection `/forum_posts/{forumPostId}/forum_replies/{forumReplyId}`. Each `ForumReply` also contains the `userId` of the author. This denormalization ensures that security rules for replies can be enforced based solely on the data within the reply document and the `request.auth.uid`, without needing to access the parent `ForumPost` or `User` document.\n\n**Structural Segregation and QAPs:**\n\nThe structure inherently supports QAPs (rules are not filters) because each collection has a homogenous security posture. Listing operations on `/forum_posts` are secure because rules can efficiently filter by `userId` or other relevant criteria present directly within the `ForumPost` documents, without needing to inspect related documents.\n\n**Path-Based Ownership:**\n\nThe structure defaults to path-based ownership (`/users/{userId}/...`) where appropriate. This makes security rules simple and efficient by directly mapping document paths to user identities."
+  }
+}

@@ -1,0 +1,134 @@
+/**
+ * This ruleset enforces a security model for a community forum application.
+ *
+ * Core Philosophy:
+ * The security model is designed to be open for reading but strict for writing.
+ * All forum posts and replies are publicly readable by anyone, including unauthenticated
+ * users, to encourage community engagement. However, creating, updating, or deleting
+ * content is restricted to authenticated users, and authors retain exclusive control
+ * over their own contributions. User profile data is strictly private and accessible only
+ * to the owner.
+ *
+ * Data Structure:
+ * - /users/{userId}: Stores private user profiles, where {userId} is the Firebase Auth UID.
+ * - /forum_posts/{forumPostId}: A top-level collection for all public forum posts.
+ * - /forum_posts/{forumPostId}/forum_replies/{forumReplyId}: A subcollection for replies
+ *   nested under their respective posts.
+ *
+ * Key Security Decisions:
+ * - Public Read Access: The `/forum_posts` collection and its `/forum_replies`
+ *   subcollections are publicly readable to facilitate an open community forum.
+ * - Ownership-Based Writes: All write operations (create, update, delete) on posts and
+ *   replies are strictly gated by user ownership. A user can only modify or delete
+ *   content they have created.
+ * - Private User Data: The `/users/{userId}` collection is private. Users can only access
+ *   and manage their own profile document. Listing other users is disallowed.
+ *
+ * Denormalization for Authorization:
+ * To ensure fast and efficient security checks, both `ForumPost` and `ForumReply`
+ * documents contain a denormalized `userId` field. This allows rules to verify authorship
+ * directly from the document being accessed, avoiding slow and costly `get()` calls to other
+ * documents.
+ *
+ * Structural Segregation:
+ * The separation of public content into `/forum_posts` and private data into `/users`
+ * is a deliberate choice. This structural segregation simplifies rules, enhances security,
+ * and improves performance for list queries on the public forum data.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ------------------------------------------------------------------------
+    // Helper Functions
+    // ------------------------------------------------------------------------
+
+    /**
+     * Checks if the user is authenticated.
+     */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /**
+     * Checks if the requesting user's UID matches the provided userId.
+     * This is the fundamental check for resource ownership.
+     */
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    /**
+     * Checks if the requesting user is the owner of an existing document.
+     * Used for safe update and delete operations.
+     */
+    function isExistingOwner(userId) {
+      return isOwner(userId) && resource != null;
+    }
+
+    /**
+     * On create, validates that the incoming document's 'userId' field
+     * matches the creator's auth UID.
+     */
+    function isAuthorOfNewDoc() {
+      return isSignedIn() && request.resource.data.userId == request.auth.uid;
+    }
+
+    /**
+     * On update/delete, validates that the requesting user is the owner
+     * of the existing document by checking its 'userId' field.
+     */
+    function isExistingAuthor() {
+      return resource != null && isOwner(resource.data.userId);
+    }
+
+    // ------------------------------------------------------------------------
+    // Collection Rules
+    // ------------------------------------------------------------------------
+
+    /**
+     * @description Manages user profile documents.
+     * @path /users/{userId}
+     * @allow (create) A new user can create their own profile document.
+     * @deny (get) A user cannot read another user's profile.
+     * @principle Restricts access to a user's own data tree.
+     */
+    match /users/{userId} {
+      allow get: if isOwner(userId);
+      allow list: if isOwner(userId);
+      allow create: if isOwner(userId) && request.resource.data.id == userId;
+      allow update: if isExistingOwner(userId) && request.resource.data.id == resource.data.id;
+      allow delete: if isExistingOwner(userId);
+    }
+
+    /**
+     * @description Manages top-level forum post documents.
+     * @path /forum_posts/{forumPostId}
+     * @allow (get) Any user, including unauthenticated ones, can read a forum post.
+     * @deny (update) A user cannot update a post created by another user.
+     * @principle Implements a "Public Read with Owner-Only Writes" pattern.
+     */
+    match /forum_posts/{forumPostId} {
+      allow get: if true;
+      allow list: if true;
+      allow create: if isAuthorOfNewDoc();
+      allow update: if isExistingAuthor() && request.resource.data.userId == resource.data.userId;
+      allow delete: if isExistingAuthor();
+    }
+
+    /**
+     * @description Manages replies nested under a forum post.
+     * @path /forum_posts/{forumPostId}/forum_replies/{forumReplyId}
+     * @allow (create) Any authenticated user can reply to a post.
+     * @deny (delete) A user cannot delete another user's reply.
+     * @principle Enforces document ownership for writes and validates relational integrity.
+     */
+    match /forum_posts/{forumPostId}/forum_replies/{forumReplyId} {
+      allow get: if true;
+      allow list: if true;
+      allow create: if isAuthorOfNewDoc() && request.resource.data.postId == forumPostId;
+      allow update: if isExistingAuthor() && request.resource.data.userId == resource.data.userId && request.resource.data.postId == resource.data.postId;
+      allow delete: if isExistingAuthor();
+    }
+  }
+}
