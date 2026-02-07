@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -10,14 +10,22 @@ import { useUser, useFirestore } from '@/firebase';
 import { addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import { collection, serverTimestamp } from 'firebase/firestore';
 import { Label } from '@/components/ui/label';
+import { Skeleton } from '@/components/ui/skeleton';
+import type { ForumPost } from '@/lib/types';
 
 export default function NewTopicPage() {
   const router = useRouter();
-  const { user } = useUser();
+  const { user, isUserLoading } = useUser();
   const firestore = useFirestore();
   const [title, setTitle] = useState('');
   const [content, setContent] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+
+  useEffect(() => {
+    if (!isUserLoading && !user) {
+      router.replace('/login?redirect=/community/new');
+    }
+  }, [user, isUserLoading, router]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -25,7 +33,7 @@ export default function NewTopicPage() {
 
     setIsLoading(true);
 
-    const newPost = {
+    const newPost: Omit<ForumPost, 'id'> = {
       userId: user.uid,
       title,
       content,
@@ -38,10 +46,34 @@ export default function NewTopicPage() {
         if (docRef) {
           router.push(`/community/${docRef.id}`);
         } else {
+          // Handle case where docRef is not returned, e.g., due to an error handled in addDocumentNonBlocking
           setIsLoading(false);
         }
       });
   };
+
+  if (isUserLoading || !user) {
+    return (
+        <div className="container mx-auto max-w-2xl px-4 py-12 md:py-20">
+            <Card>
+                <CardHeader>
+                    <Skeleton className="h-8 w-48" />
+                </CardHeader>
+                <CardContent className="space-y-6">
+                    <div className="space-y-2">
+                        <Skeleton className="h-4 w-16" />
+                        <Skeleton className="h-10 w-full" />
+                    </div>
+                    <div className="space-y-2">
+                        <Skeleton className="h-4 w-16" />
+                        <Skeleton className="h-36 w-full" />
+                    </div>
+                    <Skeleton className="h-11 w-32" />
+                </CardContent>
+            </Card>
+        </div>
+    )
+  }
 
   return (
     <div className="container mx-auto max-w-2xl px-4 py-12 md:py-20">

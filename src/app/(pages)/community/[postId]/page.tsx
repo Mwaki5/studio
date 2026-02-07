@@ -1,7 +1,7 @@
 'use client';
 
-import { useParams } from 'next/navigation';
-import { useDoc, useCollection, useFirestore, useUser, useMemoFirebase } from '@/firebase';
+import { useParams, useRouter } from 'next/navigation';
+import { useDoc, useCollection, useFirestore, useUser, useMemoFirebase, deleteDocumentNonBlocking } from '@/firebase';
 import { doc, collection, query, orderBy, serverTimestamp } from 'firebase/firestore';
 import type { ForumPost, ForumReply } from '@/lib/types';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
@@ -10,6 +10,10 @@ import { Textarea } from '@/components/ui/textarea';
 import { useState } from 'react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
+import { Trash2 } from 'lucide-react';
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog';
+import Link from 'next/link';
+
 
 function PostSkeleton() {
     return (
@@ -33,6 +37,7 @@ function ReplySkeleton() {
 
 export default function PostPage() {
     const params = useParams();
+    const router = useRouter();
     const postId = params.postId as string;
     const firestore = useFirestore();
     const { user } = useUser();
@@ -59,7 +64,7 @@ export default function PostPage() {
 
         setIsSubmitting(true);
 
-        const newReply = {
+        const newReply: Omit<ForumReply, 'id'> = {
             userId: user.uid,
             postId: postId,
             content: replyContent,
@@ -74,6 +79,18 @@ export default function PostPage() {
           })
     };
 
+    const handleDeletePost = () => {
+        if (!postRef) return;
+        deleteDocumentNonBlocking(postRef);
+        router.push('/community');
+    }
+
+    const handleDeleteReply = (replyId: string) => {
+        if(!firestore || !postId) return;
+        const replyRef = doc(firestore, 'forum_posts', postId, 'forum_replies', replyId);
+        deleteDocumentNonBlocking(replyRef);
+    }
+
 
     return (
         <div className="container mx-auto max-w-3xl px-4 py-12 md:py-20">
@@ -81,16 +98,40 @@ export default function PostPage() {
             {post && (
                  <Card className="mb-8">
                     <CardHeader>
-                        <CardTitle className="font-headline text-3xl">{post.title}</CardTitle>
-                        <CardDescription>
-                            Posted by <span className="font-medium text-foreground">user {post.userId.substring(0,6)}</span> &bull; {post.createdAt ? new Date(post.createdAt.seconds * 1000).toLocaleDateString() : '...'}
-                        </CardDescription>
+                        <div className="flex justify-between items-start">
+                            <div>
+                                <CardTitle className="font-headline text-3xl">{post.title}</CardTitle>
+                                <CardDescription>
+                                    Posted by <span className="font-medium text-foreground">user {post.userId.substring(0,6)}</span> &bull; {post.createdAt ? new Date(post.createdAt.seconds * 1000).toLocaleDateString() : '...'}
+                                </CardDescription>
+                            </div>
+                            {user && user.uid === post.userId && (
+                                <AlertDialog>
+                                    <AlertDialogTrigger asChild>
+                                        <Button variant="ghost" size="icon"><Trash2 className="h-4 w-4 text-destructive" /></Button>
+                                    </AlertDialogTrigger>
+                                    <AlertDialogContent>
+                                        <AlertDialogHeader>
+                                        <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                                        <AlertDialogDescription>
+                                            This action cannot be undone. This will permanently delete your post.
+                                        </AlertDialogDescription>
+                                        </AlertDialogHeader>
+                                        <AlertDialogFooter>
+                                        <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                        <AlertDialogAction onClick={handleDeletePost}>Delete</AlertDialogAction>
+                                        </AlertDialogFooter>
+                                    </AlertDialogContent>
+                                </AlertDialog>
+                            )}
+                        </div>
                     </CardHeader>
                     <CardContent>
                         <p className="whitespace-pre-wrap">{post.content}</p>
                     </CardContent>
                 </Card>
             )}
+             {!post && !isPostLoading && <p className="text-center text-muted-foreground">Post not found.</p>}
 
             <h2 className="text-2xl font-bold font-headline mb-4">Replies</h2>
 
@@ -99,10 +140,33 @@ export default function PostPage() {
                 {replies && replies.map((reply) => (
                     <Card key={reply.id} className="bg-secondary">
                         <CardContent className="pt-6">
-                            <p className="text-sm text-muted-foreground mb-2">
-                                <span className="font-medium text-foreground">user {reply.userId.substring(0,6)}</span> &bull; {reply.createdAt ? new Date(reply.createdAt.seconds * 1000).toLocaleDateString() : '...'}
-                            </p>
-                            <p>{reply.content}</p>
+                            <div className="flex justify-between items-start">
+                                <div>
+                                    <p className="text-sm text-muted-foreground mb-2">
+                                        <span className="font-medium text-foreground">user {reply.userId.substring(0,6)}</span> &bull; {reply.createdAt ? new Date(reply.createdAt.seconds * 1000).toLocaleDateString() : '...'}
+                                    </p>
+                                    <p>{reply.content}</p>
+                                </div>
+                                 {user && user.uid === reply.userId && (
+                                     <AlertDialog>
+                                        <AlertDialogTrigger asChild>
+                                            <Button variant="ghost" size="icon"><Trash2 className="h-4 w-4 text-destructive" /></Button>
+                                        </AlertDialogTrigger>
+                                        <AlertDialogContent>
+                                            <AlertDialogHeader>
+                                            <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                                            <AlertDialogDescription>
+                                                This action cannot be undone. This will permanently delete your reply.
+                                            </AlertDialogDescription>
+                                            </AlertDialogHeader>
+                                            <AlertDialogFooter>
+                                            <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                            <AlertDialogAction onClick={() => handleDeleteReply(reply.id)}>Delete</AlertDialogAction>
+                                            </AlertDialogFooter>
+                                        </AlertDialogContent>
+                                    </AlertDialog>
+                                )}
+                            </div>
                         </CardContent>
                     </Card>
                 ))}
@@ -133,6 +197,15 @@ export default function PostPage() {
                         </CardFooter>
                     </Card>
                 </form>
+            )}
+            {!user && !isPostLoading && (
+                <Card className="text-center p-8">
+                    <CardTitle>Join the conversation</CardTitle>
+                    <CardDescription className="mt-2 mb-4">You must be logged in to reply to a post.</CardDescription>
+                    <Button asChild>
+                        <Link href="/login">Login</Link>
+                    </Button>
+                </Card>
             )}
         </div>
     );
