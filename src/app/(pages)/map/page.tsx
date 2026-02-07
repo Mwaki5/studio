@@ -25,7 +25,7 @@ export default function MapPage() {
          )}
          <div className="absolute inset-0 bg-black/50"></div>
          <div className="relative text-center text-white p-4">
-            <h1 className="text-4xl md:text-6xl font-bold font-headline">Our Global Footprint</h1>
+            <h1 className="text-4xl md:text-6xl font-bold font-headline">Our Work Across the World</h1>
             <p className="text-lg md:text-xl mt-2 max-w-3xl mx-auto">
               Discover our conservation projects around the world. This map will be interactive with a Google Maps API key.
             </p>

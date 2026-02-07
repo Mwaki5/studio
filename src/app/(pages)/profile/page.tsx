@@ -52,14 +52,14 @@ export default function ProfilePage() {
     return (
         <div className="container mx-auto max-w-4xl px-4 py-12 md:py-20">
             <header className="mb-12">
-                <h1 className="text-4xl font-bold font-headline">Your Profile</h1>
+                <h1 className="text-4xl font-bold font-headline">Your Profile, My Brother/Sister</h1>
                 <p className="text-lg text-muted-foreground mt-2">
-                    Welcome, {user.email}! Here you can manage your contributions.
+                    Welcome, {user.email}! See your contributions here.
                 </p>
             </header>
 
             <section>
-                <h2 className="text-2xl font-bold font-headline mb-4">Your Forum Posts</h2>
+                <h2 className="text-2xl font-bold font-headline mb-4">Your Gists for Forum</h2>
                 <div className="space-y-4">
                     {arePostsLoading && (
                         <>
@@ -74,13 +74,13 @@ export default function ProfilePage() {
                                 <Link href={`/community/${post.id}`} className="hover:text-primary transition-colors">{post.title}</Link>
                                 </CardTitle>
                                 <CardDescription>
-                                Posted on {post.createdAt ? new Date(post.createdAt.seconds * 1000).toLocaleDateString() : '...'}
+                                You posted this on {post.createdAt ? new Date(post.createdAt.seconds * 1000).toLocaleDateString() : '...'}
                                 </CardDescription>
                             </CardHeader>
                         </Card>
                     ))}
                      {posts && posts.length === 0 && !arePostsLoading && (
-                        <p className="text-muted-foreground text-center py-8">You haven&apos;t created any posts yet.</p>
+                        <p className="text-muted-foreground text-center py-8">You never post anything yet, o. Go talk your mind!</p>
                     )}
                 </div>
             </section>

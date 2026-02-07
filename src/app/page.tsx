@@ -30,18 +30,18 @@ export default function Home() {
             <div className="flex flex-col items-center space-y-4 text-center text-primary-foreground">
               <div className="space-y-2">
                 <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl font-headline">
-                  For a Greener Tomorrow
+                  For a Greener Tomorrow, O!
                 </h1>
                 <p className="mx-auto max-w-[700px] text-lg md:text-xl">
-                  Evergreen Futures is dedicated to preserving our planet for future generations. Join us in making a difference.
+                  Evergreen Futures, we are serious about keeping our planet safe for our children's children. Abeg, come and join us to make a difference, ehn?
                 </p>
               </div>
               <div className="space-x-4">
                 <Button asChild size="lg">
-                  <Link href="/donate">Get Involved</Link>
+                  <Link href="/donate">Come, Join Us</Link>
                 </Button>
                 <Button asChild variant="secondary" size="lg">
-                  <Link href="/education">Learn More</Link>
+                  <Link href="/education">Learn More, O</Link>
                 </Button>
               </div>
             </div>
@@ -53,24 +53,24 @@ export default function Home() {
             <div className="grid items-center gap-6 lg:grid-cols-2 lg:gap-12">
               <div className="flex flex-col justify-center space-y-4">
                 <div className="space-y-2">
-                  <div className="inline-block rounded-lg bg-secondary px-3 py-1 text-sm">Our Mission</div>
-                  <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Protecting Our Natural World</h2>
+                  <div className="inline-block rounded-lg bg-secondary px-3 py-1 text-sm">Our Mission, O</div>
+                  <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Protecting Dis Beautiful World of Ours</h2>
                   <p className="max-w-[600px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                    We are committed to driving meaningful change through education, direct action, and community engagement. Our goal is to foster a global movement of environmental stewardship.
+                    We are committed to making real change, by teaching our people, by doing the work, and by coming together. We want everyone, all over the world, to join hands and take care of our environment.
                   </p>
                 </div>
                 <ul className="grid gap-2 py-4">
                   <li>
                     <Leaf className="mr-2 inline-block h-4 w-4 text-primary" />
-                    Promoting sustainable practices and biodiversity.
+                    We are promoting better ways to live with nature.
                   </li>
                   <li>
                     <Trees className="mr-2 inline-block h-4 w-4 text-primary" />
-                    Restoring ecosystems through reforestation projects.
+                    Planting trees to bring back our forests.
                   </li>
                   <li>
                     <Globe className="mr-2 inline-block h-4 w-4 text-primary" />
-                    Advocating for policies that protect our environment.
+                    Speaking to the big people to make laws that protect our land.
                   </li>
                 </ul>
               </div>
@@ -100,9 +100,9 @@ export default function Home() {
           <div className="container px-4 md:px-6">
             <div className="flex flex-col items-center justify-center space-y-4 text-center">
               <div className="space-y-2">
-                <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Educational Insights</h2>
+                <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Come and Learn</h2>
                 <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                  Knowledge is the first step towards change. Explore our articles to understand the environmental challenges we face and how we can solve them.
+                  To make a change, you must first have knowledge, ehn? Come and read our articles to understand the problems our environment is facing and how we can solve them together.
                 </p>
               </div>
             </div>
@@ -133,7 +133,7 @@ export default function Home() {
             </div>
             <div className="flex justify-center">
               <Button asChild>
-                <Link href="/education">Explore All Articles <ArrowRight className="ml-2 h-4 w-4" /></Link>
+                <Link href="/education">See All Articles <ArrowRight className="ml-2 h-4 w-4" /></Link>
               </Button>
             </div>
           </div>
@@ -142,9 +142,9 @@ export default function Home() {
         <section id="map" className="w-full py-12 md:py-24 lg:py-32">
           <div className="container grid items-center justify-center gap-4 px-4 text-center md:px-6">
             <div className="space-y-3">
-              <h2 className="text-3xl font-bold tracking-tighter md:text-4xl/tight font-headline">Our Global Impact</h2>
+              <h2 className="text-3xl font-bold tracking-tighter md:text-4xl/tight font-headline">Our Work Across the World</h2>
               <p className="mx-auto max-w-[600px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                Discover our conservation projects around the world. See where we're making a difference.
+                Come and see the work we are doing all over the world. See where we are making a change.
               </p>
             </div>
             <div className="w-full max-w-4xl mx-auto rounded-xl overflow-hidden border shadow-lg">
@@ -163,7 +163,7 @@ export default function Home() {
             </div>
              <div className="flex justify-center">
               <Button asChild>
-                <Link href="/map">View Interactive Map <ArrowRight className="ml-2 h-4 w-4" /></Link>
+                <Link href="/map">See the Map <ArrowRight className="ml-2 h-4 w-4" /></Link>
               </Button>
             </div>
           </div>

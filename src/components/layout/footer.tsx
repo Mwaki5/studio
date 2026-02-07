@@ -25,7 +25,7 @@ export function Footer() {
               <span className="text-lg font-bold font-headline">Evergreen Futures</span>
             </Link>
             <p className="text-sm text-muted-foreground">
-              Dedicated to preserving our planet for future generations.
+              We are keeping our planet safe for our children's children.
             </p>
           </div>
           <div>
@@ -41,7 +41,7 @@ export function Footer() {
             </ul>
           </div>
           <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wider">Follow Us</h3>
+            <h3 className="text-sm font-semibold uppercase tracking-wider">Follow Us, O</h3>
             <ul className="mt-4 space-y-2">
               {socialLinks.map((link) => (
                 <li key={link.label}>
@@ -57,19 +57,19 @@ export function Footer() {
             <ul className="mt-4 space-y-2">
               <li>
                 <Link href="#" className="text-sm text-muted-foreground hover:text-primary">
-                  Privacy Policy
+                  Our Privacy Policy
                 </Link>
               </li>
               <li>
                 <Link href="#" className="text-sm text-muted-foreground hover:text-primary">
-                  Terms of Service
+                  Our Terms of Service
                 </Link>
               </li>
             </ul>
           </div>
         </div>
         <div className="mt-8 border-t border-border pt-8 text-center text-sm text-muted-foreground">
-          <p>&copy; {new Date().getFullYear()} Evergreen Futures. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} Evergreen Futures. All rights reserved, o.</p>
         </div>
       </div>
     </footer>

@@ -23,9 +23,9 @@ export default function CommunityPage() {
     <div className="bg-secondary">
       <div className="container mx-auto px-4 py-12 md:py-20">
         <header className="text-center mb-12">
-          <h1 className="text-4xl font-bold font-headline text-primary">Community Forum</h1>
+          <h1 className="text-4xl font-bold font-headline text-primary">Our Community Forum</h1>
           <p className="text-lg text-muted-foreground mt-2 max-w-2xl mx-auto">
-            Connect, share, and learn with fellow environmental enthusiasts.
+            Oya, connect, share, and learn with your brothers and sisters who love the environment.
           </p>
         </header>
 
@@ -33,12 +33,12 @@ export default function CommunityPage() {
             <div className="flex flex-col sm:flex-row gap-4 mb-8">
                 <div className="relative flex-grow">
                     <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                    <Input placeholder="Search topics..." className="pl-10" />
+                    <Input placeholder="Find topics..." className="pl-10" />
                 </div>
                  <Button asChild>
                   <Link href="/community/new">
                     <PlusCircle className="mr-2 h-5 w-5" />
-                    New Topic
+                    Start New Gist
                   </Link>
                 </Button>
             </div>
@@ -58,7 +58,7 @@ export default function CommunityPage() {
                       <Link href={`/community/${post.id}`} className="hover:text-primary transition-colors">{post.title}</Link>
                     </CardTitle>
                     <CardDescription>
-                      Posted by <span className="font-medium text-foreground">user {post.userId.substring(0,6)}</span> &bull; {post.createdAt ? new Date(post.createdAt.seconds * 1000).toLocaleDateString() : '...'}
+                      Post by <span className="font-medium text-foreground">user {post.userId.substring(0,6)}</span> &bull; {post.createdAt ? new Date(post.createdAt.seconds * 1000).toLocaleDateString() : '...'}
                     </CardDescription>
                   </CardHeader>
                 </Card>

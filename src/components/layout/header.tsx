@@ -42,10 +42,10 @@ export function Header() {
           ) : (
             <div className="hidden sm:flex items-center space-x-2">
               <Button variant="ghost" asChild>
-                <Link href="/login">Log In</Link>
+                <Link href="/login">Enter</Link>
               </Button>
               <Button asChild>
-                <Link href="/signup">Sign Up</Link>
+                <Link href="/signup">Join Us</Link>
               </Button>
             </div>
           )}
@@ -76,7 +76,7 @@ export function Header() {
                         </SheetClose>
                          <SheetClose asChild>
                             <Button asChild>
-                                <Link href="/donate">Donate Now</Link>
+                                <Link href="/donate">Donate Now, O!</Link>
                             </Button>
                         </SheetClose>
                       </>
@@ -84,12 +84,12 @@ export function Header() {
                     <>
                      <SheetClose asChild>
                           <Link href="/login" className="text-lg font-medium text-foreground/80 transition-colors hover:text-foreground">
-                            Login
+                            Enter
                           </Link>
                         </SheetClose>
                         <SheetClose asChild>
                           <Link href="/signup" className="text-lg font-medium text-foreground/80 transition-colors hover:text-foreground">
-                           Sign Up
+                           Join Us
                           </Link>
                         </SheetClose>
                     </>

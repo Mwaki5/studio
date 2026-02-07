@@ -17,23 +17,23 @@ export default function DonatePage() {
         <div className="space-y-6">
           <div className="inline-block rounded-lg bg-primary/10 px-3 py-1 text-sm font-medium text-primary">
             <Heart className="inline-block h-4 w-4 mr-1" />
-            Support Our Cause
+            Support Our Work, Abeg
           </div>
-          <h1 className="text-4xl font-bold font-headline tracking-tight">Your Donation Matters</h1>
+          <h1 className="text-4xl font-bold font-headline tracking-tight">Your Donation Get Weight</h1>
           <p className="text-lg text-muted-foreground">
-            Every contribution, no matter the size, helps us protect vulnerable ecosystems, advocate for environmental policy, and educate the public. Together, we can create a sustainable future.
+            Any money you give, small or big, will help us to protect our lands and animals, to talk to the government for better laws, and to teach our people. Together, we can build a better future.
           </p>
           <div className="space-y-2 text-muted-foreground">
-            <p className="flex items-center"><Leaf className="h-5 w-5 mr-2 text-primary" /> Fund vital reforestation projects.</p>
-            <p className="flex items-center"><Leaf className="h-5 w-5 mr-2 text-primary" /> Support wildlife conservation efforts.</p>
-            <p className="flex items-center"><Leaf className="h-5 w-5 mr-2 text-primary" /> Power our educational outreach programs.</p>
+            <p className="flex items-center"><Leaf className="h-5 w-5 mr-2 text-primary" /> Money for planting trees.</p>
+            <p className="flex items-center"><Leaf className="h-5 w-5 mr-2 text-primary" /> Help us save the animals.</p>
+            <p className="flex items-center"><Leaf className="h-5 w-5 mr-2 text-primary" /> Support our teaching programs.</p>
           </div>
         </div>
         
         <Card className="shadow-lg">
           <CardHeader>
-            <CardTitle>Make a Donation</CardTitle>
-            <CardDescription>Choose an amount or enter your own.</CardDescription>
+            <CardTitle>Make Your Donation</CardTitle>
+            <CardDescription>Choose how much you want to give.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
             <RadioGroup defaultValue="50" className="grid grid-cols-3 gap-4">
@@ -59,7 +59,7 @@ export default function DonatePage() {
             
             <div className="flex items-center space-x-2">
               <span className="text-muted-foreground">$</span>
-              <Input type="number" placeholder="Custom Amount" className="flex-1" />
+              <Input type="number" placeholder="Your own amount" className="flex-1" />
             </div>
 
             <Select defaultValue="once">
@@ -68,12 +68,12 @@ export default function DonatePage() {
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="once">One-Time</SelectItem>
-                <SelectItem value="monthly">Monthly</SelectItem>
+                <SelectItem value="monthly">Every Month</SelectItem>
               </SelectContent>
             </Select>
 
             <Button className="w-full" size="lg">
-              Donate Now
+              Donate Now, O!
             </Button>
           </CardContent>
         </Card>

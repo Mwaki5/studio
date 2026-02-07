@@ -31,8 +31,8 @@ export default function SignupPage() {
     if (password.length < 6) {
         toast({
             variant: "destructive",
-            title: "Sign-up Failed",
-            description: "Password must be at least 6 characters long.",
+            title: "Ah, It No Work",
+            description: "Your password must be pass 6 letters, o.",
         });
         return;
     }
@@ -55,8 +55,8 @@ export default function SignupPage() {
       }
 
       toast({
-        title: "Account Created",
-        description: "You have been successfully signed up.",
+        title: "Your Account Don Set",
+        description: "Welcome to the family!",
       });
       router.replace('/profile');
 
@@ -64,7 +64,7 @@ export default function SignupPage() {
       console.error(error);
       toast({
         variant: "destructive",
-        title: "Sign-up Failed",
+        title: "Ah, It No Work",
         description: error.message || "An unexpected error occurred.",
       });
       setIsLoading(false);
@@ -75,9 +75,9 @@ export default function SignupPage() {
     <div className="container mx-auto flex min-h-[80vh] items-center justify-center px-4 py-12">
       <Card className="w-full max-w-sm">
         <CardHeader>
-          <CardTitle className="text-2xl">Sign Up</CardTitle>
+          <CardTitle className="text-2xl">Join Us Now</CardTitle>
           <CardDescription>
-            Enter your information to create an account.
+            Fill your details to create your account, sharp sharp.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -114,13 +114,13 @@ export default function SignupPage() {
               />
             </div>
             <Button type="submit" className="w-full" disabled={isLoading}>
-              {isLoading ? 'Creating Account...' : 'Create Account'}
+              {isLoading ? 'We de create your account...' : 'Create Your Account'}
             </Button>
           </form>
           <div className="mt-4 text-center text-sm">
-            Already have an account?{' '}
+            You don get account before?{' '}
             <Link href="/login" className="underline">
-              Login
+              Enter
             </Link>
           </div>
         </CardContent>
