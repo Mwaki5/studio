@@ -37,37 +37,6 @@ export const articles = [
   },
 ];
 
-export const communityTopics = [
-  {
-    id: 1,
-    title: "What are your favorite ways to reduce plastic use?",
-    author: "EcoWarrior22",
-    date: "2 days ago",
-    replies: 15,
-  },
-  {
-    id: 2,
-    title: "Organizing a local park cleanup - anyone interested?",
-    author: "GreenThumb",
-    date: "5 days ago",
-    replies: 8,
-  },
-  {
-    id: 3,
-    title: "Best documentary on climate change you've seen recently?",
-    author: "NatureLover",
-    date: "1 week ago",
-    replies: 23,
-  },
-   {
-    id: 4,
-    title: "Tips for starting a compost bin at home",
-    author: "SustainableSue",
-    date: "2 weeks ago",
-    replies: 12,
-  },
-];
-
 export const conservationProjects = [
     {
         id: 1,

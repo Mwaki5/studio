@@ -1,15 +1,24 @@
+'use client';
+
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { communityTopics } from "@/lib/data";
 import { PlusCircle, Search } from "lucide-react";
 import Link from "next/link";
-
-export const metadata = {
-  title: "Community Forum",
-};
+import { useCollection, useFirestore, useMemoFirebase } from "@/firebase";
+import { collection, query, orderBy } from "firebase/firestore";
+import type { ForumPost } from "@/lib/types";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export default function CommunityPage() {
+  const firestore = useFirestore();
+  const postsQuery = useMemoFirebase(() => {
+    if (!firestore) return null;
+    return query(collection(firestore, 'forum_posts'), orderBy('createdAt', 'desc'));
+  }, [firestore]);
+
+  const { data: posts, isLoading } = useCollection<ForumPost>(postsQuery);
+
   return (
     <div className="bg-secondary">
       <div className="container mx-auto px-4 py-12 md:py-20">
@@ -26,32 +35,38 @@ export default function CommunityPage() {
                     <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
                     <Input placeholder="Search topics..." className="pl-10" />
                 </div>
-                <Button>
+                 <Button asChild>
+                  <Link href="/community/new">
                     <PlusCircle className="mr-2 h-5 w-5" />
                     New Topic
+                  </Link>
                 </Button>
             </div>
 
             <div className="space-y-4">
-              {communityTopics.map((topic) => (
-                <Card key={topic.id} className="hover:border-primary/50 hover:shadow-md transition-all">
+              {isLoading && (
+                <>
+                  <Skeleton className="h-28 w-full" />
+                  <Skeleton className="h-28 w-full" />
+                  <Skeleton className="h-28 w-full" />
+                </>
+              )}
+              {posts?.map((post) => (
+                <Card key={post.id} className="hover:border-primary/50 hover:shadow-md transition-all">
                   <CardHeader>
                     <CardTitle className="font-headline text-xl">
-                      <Link href="#" className="hover:text-primary transition-colors">{topic.title}</Link>
+                      <Link href={`/community/${post.id}`} className="hover:text-primary transition-colors">{post.title}</Link>
                     </CardTitle>
                     <CardDescription>
-                      Posted by <span className="font-medium text-foreground">{topic.author}</span> &bull; {topic.date}
+                      Posted by <span className="font-medium text-foreground">user {post.userId.substring(0,6)}</span> &bull; {post.createdAt ? new Date(post.createdAt.seconds * 1000).toLocaleDateString() : '...'}
                     </CardDescription>
                   </CardHeader>
-                  <CardFooter>
-                     <p className="text-sm text-muted-foreground">{topic.replies} replies</p>
-                  </CardFooter>
                 </Card>
               ))}
             </div>
 
             <div className="flex justify-center mt-12">
-                <Button variant="outline">Load More</Button>
+                {/* <Button variant="outline">Load More</Button> */}
             </div>
         </div>
       </div>
