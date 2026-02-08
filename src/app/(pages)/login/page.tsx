@@ -32,7 +32,7 @@ export default function LoginPage() {
       console.error(error);
       toast({
         variant: "destructive",
-        title: "Ah, It No Work",
+        title: "Login Failed",
         description: error.message || "An unexpected error occurred.",
       });
       setIsLoading(false);
@@ -43,9 +43,9 @@ export default function LoginPage() {
     <div className="container mx-auto flex min-h-[80vh] items-center justify-center px-4 py-12">
       <Card className="w-full max-w-sm">
         <CardHeader>
-          <CardTitle className="text-2xl">Enter Inside</CardTitle>
+          <CardTitle className="text-2xl">Login</CardTitle>
           <CardDescription>
-            Oya, put your email below to enter your account.
+            Enter your email below to log into your account.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -72,13 +72,13 @@ export default function LoginPage() {
               />
             </div>
             <Button type="submit" className="w-full" disabled={isLoading}>
-              {isLoading ? 'Entering...' : 'Enter'}
+              {isLoading ? 'Logging in...' : 'Login'}
             </Button>
           </form>
           <div className="mt-4 text-center text-sm">
-            You never join us?{' '}
+            Don't have an account?{' '}
             <Link href="/signup" className="underline">
-              Join now
+              Sign up
             </Link>
           </div>
         </CardContent>

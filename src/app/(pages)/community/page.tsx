@@ -23,9 +23,9 @@ export default function CommunityPage() {
     <div className="bg-secondary">
       <div className="container mx-auto px-4 py-12 md:py-20">
         <header className="text-center mb-12">
-          <h1 className="text-4xl font-bold font-headline text-primary">Our Community Forum</h1>
+          <h1 className="text-4xl font-bold font-headline text-primary">Community Forum</h1>
           <p className="text-lg text-muted-foreground mt-2 max-w-2xl mx-auto">
-            Oya, connect, share, and learn with your brothers and sisters who love the environment.
+            Connect, share, and learn with fellow environment enthusiasts.
           </p>
         </header>
 
@@ -38,7 +38,7 @@ export default function CommunityPage() {
                  <Button asChild>
                   <Link href="/community/new">
                     <PlusCircle className="mr-2 h-5 w-5" />
-                    Start New Gist
+                    Start New Topic
                   </Link>
                 </Button>
             </div>

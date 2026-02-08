@@ -31,8 +31,8 @@ export default function SignupPage() {
     if (password.length < 6) {
         toast({
             variant: "destructive",
-            title: "Ah, It No Work",
-            description: "Your password must be pass 6 letters, o.",
+            title: "Signup Failed",
+            description: "Password must be at least 6 characters long.",
         });
         return;
     }
@@ -55,8 +55,8 @@ export default function SignupPage() {
       }
 
       toast({
-        title: "Your Account Don Set",
-        description: "Welcome to the family!",
+        title: "Account Created",
+        description: "Welcome to the community!",
       });
       router.replace('/profile');
 
@@ -64,7 +64,7 @@ export default function SignupPage() {
       console.error(error);
       toast({
         variant: "destructive",
-        title: "Ah, It No Work",
+        title: "Signup Failed",
         description: error.message || "An unexpected error occurred.",
       });
       setIsLoading(false);
@@ -75,9 +75,9 @@ export default function SignupPage() {
     <div className="container mx-auto flex min-h-[80vh] items-center justify-center px-4 py-12">
       <Card className="w-full max-w-sm">
         <CardHeader>
-          <CardTitle className="text-2xl">Join Us Now</CardTitle>
+          <CardTitle className="text-2xl">Sign Up</CardTitle>
           <CardDescription>
-            Fill your details to create your account, sharp sharp.
+            Fill in your details to create your account.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -114,13 +114,13 @@ export default function SignupPage() {
               />
             </div>
             <Button type="submit" className="w-full" disabled={isLoading}>
-              {isLoading ? 'We de create your account...' : 'Create Your Account'}
+              {isLoading ? 'Creating account...' : 'Create Account'}
             </Button>
           </form>
           <div className="mt-4 text-center text-sm">
-            You don get account before?{' '}
+            Already have an account?{' '}
             <Link href="/login" className="underline">
-              Enter
+              Log in
             </Link>
           </div>
         </CardContent>

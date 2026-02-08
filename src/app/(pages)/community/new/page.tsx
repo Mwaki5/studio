@@ -79,7 +79,7 @@ export default function NewTopicPage() {
     <div className="container mx-auto max-w-2xl px-4 py-12 md:py-20">
       <Card>
         <CardHeader>
-          <CardTitle>Start New Gist</CardTitle>
+          <CardTitle>Start a New Topic</CardTitle>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-6">
@@ -89,7 +89,7 @@ export default function NewTopicPage() {
                 id="title"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                placeholder="Wetin be your topic?"
+                placeholder="What is your topic?"
                 required
               />
             </div>
@@ -99,13 +99,13 @@ export default function NewTopicPage() {
                 id="content"
                 value={content}
                 onChange={(e) => setContent(e.target.value)}
-                placeholder="Write your full gist here."
+                placeholder="Write your post content here."
                 required
                 rows={10}
               />
             </div>
             <Button type="submit" disabled={isLoading || !title || !content}>
-              {isLoading ? 'Submitting...' : 'Submit Your Gist'}
+              {isLoading ? 'Submitting...' : 'Submit Topic'}
             </Button>
           </form>
         </CardContent>

@@ -21,9 +21,9 @@ export function CommunityPreview() {
     <section id="community" className="w-full py-12 md:py-24 lg:py-32 bg-secondary">
       <div className="container grid items-center justify-center gap-4 px-4 text-center md:px-6">
         <div className="space-y-3">
-          <h2 className="text-3xl font-bold tracking-tighter md:text-4xl/tight font-headline">Oya, Join the Gist</h2>
+          <h2 className="text-3xl font-bold tracking-tighter md:text-4xl/tight font-headline">Join the Conversation</h2>
           <p className="mx-auto max-w-[600px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-            Our community forum na where we de discuss, work together, and share ideas for a better tomorrow.
+            Our community forum is a space for discussion, collaboration, and sharing ideas for a better future.
           </p>
         </div>
         <div className="w-full max-w-4xl mx-auto space-y-4">
@@ -49,7 +49,7 @@ export function CommunityPreview() {
         </div>
          <div className="flex justify-center">
           <Button asChild>
-            <Link href="/community">Enter the Forum <ArrowRight className="ml-2 h-4 w-4" /></Link>
+            <Link href="/community">Go to Forum <ArrowRight className="ml-2 h-4 w-4" /></Link>
           </Button>
         </div>
       </div>

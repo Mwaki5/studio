@@ -64,18 +64,18 @@ export default function Home() {
             <div className="flex flex-col items-center space-y-4 text-center text-primary-foreground">
               <div className="space-y-2">
                 <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl font-headline">
-                  For a Greener Tomorrow, O!
+                  For a Greener Tomorrow
                 </h1>
                 <p className="mx-auto max-w-[700px] text-lg md:text-xl">
-                  Evergreen Futures, we are serious about keeping our planet safe for our children's children. Abeg, come and join us to make a difference, ehn?
+                  At Evergreen Futures, we are dedicated to preserving our planet for future generations. Join us in making a difference.
                 </p>
               </div>
               <div className="space-x-4">
                 <Button asChild size="lg">
-                  <Link href="/donate">Come, Join Us</Link>
+                  <Link href="/donate">Get Involved</Link>
                 </Button>
                 <Button asChild variant="secondary" size="lg">
-                  <Link href="/education">Learn More, O</Link>
+                  <Link href="/education">Learn More</Link>
                 </Button>
               </div>
             </div>
@@ -94,28 +94,28 @@ export default function Home() {
                             <div>
                                 <h3 className="text-xl font-bold font-headline text-primary">Our Mission</h3>
                                 <p className="text-muted-foreground md:text-lg/relaxed">
-                                    We are committed to making real change, by teaching our people, by doing the work, and by coming together. We want everyone, all over the world, to join hands and take care of our environment.
+                                    We are committed to creating tangible change through education, direct action, and community collaboration. We aim to inspire global cooperation for environmental stewardship.
                                 </p>
                             </div>
                             <div>
                                 <h3 className="text-xl font-bold font-headline text-primary">Our Vision</h3>
                                 <p className="text-muted-foreground md:text-lg/relaxed">
-                                    Our vision is for a beautiful green Africa, where people and nature live together in peace. We see a future where our forests are full, our rivers are clean, and our children can enjoy the blessings of this land.
+                                    Our vision is a thriving, green Africa where humanity and nature coexist in harmony. We envision a future with restored forests, clean rivers, and a sustainable legacy for generations to come.
                                 </p>
                             </div>
                         </div>
                         <ul className="grid gap-2 py-4">
                         <li>
                             <Leaf className="mr-2 inline-block h-4 w-4 text-primary" />
-                            We are promoting better ways to live with nature.
+                            Promoting sustainable living practices.
                         </li>
                         <li>
                             <Trees className="mr-2 inline-block h-4 w-4 text-primary" />
-                            Planting trees to bring back our forests.
+                            Reforestation and habitat restoration.
                         </li>
                         <li>
                             <Globe className="mr-2 inline-block h-4 w-4 text-primary" />
-                            Speaking to the big people to make laws that protect our land.
+                            Advocating for environmental protection policies.
                         </li>
                         </ul>
                     </div>
@@ -172,9 +172,9 @@ export default function Home() {
           <div className="container px-4 md:px-6">
             <div className="flex flex-col items-center justify-center space-y-4 text-center">
               <div className="space-y-2">
-                <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Come and Learn</h2>
+                <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Educational Resources</h2>
                 <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                  To make a change, you must first have knowledge, ehn? Come and read our articles to understand the problems our environment is facing and how we can solve them together.
+                  Knowledge is the first step towards change. Explore our articles to understand the environmental challenges we face and how we can collectively solve them.
                 </p>
               </div>
             </div>
@@ -226,7 +226,7 @@ export default function Home() {
             <div className="space-y-3">
               <h2 className="text-3xl font-bold tracking-tighter md:text-4xl/tight font-headline">Our Work Across the World</h2>
               <p className="mx-auto max-w-[600px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                Come and see the work we are doing all over the world. See where we are making a change.
+                Explore our conservation projects impacting communities across the globe.
               </p>
             </div>
             <div className="w-full max-w-4xl mx-auto rounded-xl overflow-hidden border shadow-lg">
@@ -246,7 +246,7 @@ export default function Home() {
             </div>
              <div className="flex justify-center">
               <Button asChild>
-                <Link href="/map">See the Map <ArrowRight className="ml-2 h-4 w-4" /></Link>
+                <Link href="/map">Explore the Map <ArrowRight className="ml-2 h-4 w-4" /></Link>
               </Button>
             </div>
           </div>

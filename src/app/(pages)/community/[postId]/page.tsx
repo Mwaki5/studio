@@ -112,14 +112,14 @@ export default function PostPage() {
                                     </AlertDialogTrigger>
                                     <AlertDialogContent>
                                         <AlertDialogHeader>
-                                        <AlertDialogTitle>You sure say you want do this?</AlertDialogTitle>
+                                        <AlertDialogTitle>Are you sure?</AlertDialogTitle>
                                         <AlertDialogDescription>
-                                            If you delete this, e don go forever. Your post will commot permanently.
+                                            This action cannot be undone. This will permanently delete your post.
                                         </AlertDialogDescription>
                                         </AlertDialogHeader>
                                         <AlertDialogFooter>
                                         <AlertDialogCancel>Cancel</AlertDialogCancel>
-                                        <AlertDialogAction onClick={handleDeletePost}>Delete am</AlertDialogAction>
+                                        <AlertDialogAction onClick={handleDeletePost}>Delete</AlertDialogAction>
                                         </AlertDialogFooter>
                                     </AlertDialogContent>
                                 </AlertDialog>
@@ -131,9 +131,9 @@ export default function PostPage() {
                     </CardContent>
                 </Card>
             )}
-             {!post && !isPostLoading && <p className="text-center text-muted-foreground">We no see this post, o.</p>}
+             {!post && !isPostLoading && <p className="text-center text-muted-foreground">This post could not be found.</p>}
 
-            <h2 className="text-2xl font-bold font-headline mb-4">Replies to this Gist</h2>
+            <h2 className="text-2xl font-bold font-headline mb-4">Replies</h2>
 
             <div className="space-y-4 mb-8">
                 {areRepliesLoading && <ReplySkeleton />}
@@ -154,14 +154,14 @@ export default function PostPage() {
                                         </AlertDialogTrigger>
                                         <AlertDialogContent>
                                             <AlertDialogHeader>
-                                            <AlertDialogTitle>You sure say you want do this?</AlertDialogTitle>
+                                            <AlertDialogTitle>Are you sure?</AlertDialogTitle>
                                             <AlertDialogDescription>
-                                                If you delete this, e don go forever. Your reply will commot permanently.
+                                                This action cannot be undone. This will permanently delete your reply.
                                             </AlertDialogDescription>
                                             </AlertDialogHeader>
                                             <AlertDialogFooter>
                                             <AlertDialogCancel>Cancel</AlertDialogCancel>
-                                            <AlertDialogAction onClick={() => handleDeleteReply(reply.id)}>Delete am</AlertDialogAction>
+                                            <AlertDialogAction onClick={() => handleDeleteReply(reply.id)}>Delete</AlertDialogAction>
                                             </AlertDialogFooter>
                                         </AlertDialogContent>
                                     </AlertDialog>
@@ -171,7 +171,7 @@ export default function PostPage() {
                     </Card>
                 ))}
                 {replies && replies.length === 0 && !areRepliesLoading && (
-                    <p className="text-muted-foreground">Be the first person to talk here!</p>
+                    <p className="text-muted-foreground">Be the first to reply.</p>
                 )}
             </div>
 
@@ -179,20 +179,20 @@ export default function PostPage() {
                 <form onSubmit={handleReplySubmit}>
                     <Card>
                         <CardHeader>
-                            <CardTitle className="text-xl">Drop Your Own Reply</CardTitle>
+                            <CardTitle className="text-xl">Leave a Reply</CardTitle>
                         </CardHeader>
                         <CardContent>
                             <Textarea
                                 value={replyContent}
                                 onChange={(e) => setReplyContent(e.target.value)}
-                                placeholder="Write your reply here, my friend..."
+                                placeholder="Write your reply here..."
                                 rows={5}
                                 required
                             />
                         </CardContent>
                         <CardFooter>
                             <Button type="submit" disabled={isSubmitting || !replyContent.trim()}>
-                                {isSubmitting ? 'We de post am...' : 'Post Your Reply'}
+                                {isSubmitting ? 'Posting...' : 'Post Reply'}
                             </Button>
                         </CardFooter>
                     </Card>
@@ -200,10 +200,10 @@ export default function PostPage() {
             )}
             {!user && !isPostLoading && (
                 <Card className="text-center p-8">
-                    <CardTitle>Come join the talk</CardTitle>
-                    <CardDescription className="mt-2 mb-4">You must enter inside before you can reply to post, ehn.</CardDescription>
+                    <CardTitle>Join the conversation</CardTitle>
+                    <CardDescription className="mt-2 mb-4">You need to be logged in to reply to this post.</CardDescription>
                     <Button asChild>
-                        <Link href="/login">Enter</Link>
+                        <Link href="/login">Log In</Link>
                     </Button>
                 </Card>
             )}
